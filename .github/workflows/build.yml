@@ -1,0 +1,12 @@
+name: macOS build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: plutil -lint Info.plist
+      - run: ./Tests/check.sh
+      - run: ./build.sh
